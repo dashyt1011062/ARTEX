@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +15,19 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: APP_CONFIG.meta.title,
   description: APP_CONFIG.meta.description,
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "ARTEX", statusBarStyle: "default" },
+  icons: { apple: "/logo.png" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#171717" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -36,7 +49,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         {/* Applies theme and layout preferences on load to avoid flicker and unnecessary server rerenders. */}
         <ThemeBootScript />
       </head>
-      <body className={`${fontVars} min-h-screen antialiased`}>
+      <body className={`${fontVars} min-h-svh antialiased`}>
+        {process.env.NEXT_PUBLIC_MOCK === "1" && (
+          <aside className="mobile-preview-notice border-b bg-muted text-center text-xs">
+            Mobile preview · 演示数据，不连接 Agent 执行后端
+          </aside>
+        )}
         <TooltipProvider>
           <PreferencesStoreProvider
             themeMode={theme_mode}

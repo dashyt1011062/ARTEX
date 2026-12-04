@@ -1,0 +1,46 @@
+/* Mobile navigation and display metadata only; no execution behaviour changes. */
+.mobile-preview-notice {
+  padding: 0.5rem max(0.5rem, env(safe-area-inset-right)) 0.5rem max(0.5rem, env(safe-area-inset-left));
+}
+
+@media (max-width: 767px) {
+  .mobile-app-header {
+    height: calc(3.5rem + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .mobile-app-header > div {
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  .mobile-sidebar[data-mobile="true"] {
+    width: var(--sidebar-width);
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .mobile-sidebar [data-slot="sidebar-menu-button"],
+  .mobile-sidebar [data-slot="sidebar-menu-sub-button"],
+  .mobile-app-header [data-slot="button"],
+  [data-slot="sidebar-trigger"] {
+    min-height: 44px;
+  }
+
+  .mobile-app-header [data-slot="button"],
+  [data-slot="sidebar-trigger"] {
+    min-width: 44px;
+  }
+
+  .mobile-sidebar [data-slot="sidebar-content"] {
+    overscroll-behavior-y: contain;
+  }
+
+  .mobile-app-header [data-slot="avatar"] {
+    width: 44px;
+    height: 44px;
+  }
+}
